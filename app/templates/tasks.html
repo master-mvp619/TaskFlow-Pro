@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+{% block content %}
+<h1>Nueva tarea</h1>
+<form method="POST" novalidate>
+  {{ form.hidden_tag() }}
+  <label>Título</label>
+  {{ form.title(required=True, maxlength=80) }}
+  <label>Descripción</label>
+  {{ form.description(maxlength=500) }}
+  <label>Prioridad</label>
+  {{ form.priority() }}
+  {{ form.submit() }}
+</form>
+{% endblock %}

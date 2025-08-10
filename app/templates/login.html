@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+{% block content %}
+<h1>Ingresar</h1>
+<form method="POST" novalidate>
+  {{ form.hidden_tag() }}
+  <label>Email</label>
+  {{ form.email(size=32, required=True, type='email', maxlength=120) }}
+  <label>Contraseña</label>
+  {{ form.password(required=True, minlength=8, maxlength=128) }}
+  <label>{{ form.remember() }} Recordarme</label>
+  {{ form.submit() }}
+</form>
+<p>¿No tienes cuenta? <a href="{{ url_for('auth.register') }}">Regístrate</a></p>
+{% endblock %}

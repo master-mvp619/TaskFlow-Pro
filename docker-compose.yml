@@ -1,0 +1,16 @@
+version: "3.8"
+services:
+  web:
+    build: .
+    image: mvp619/taskflow-pro:1.0.0
+    container_name: taskflow-pro
+    ports:
+      - "5000:5000"
+    environment:
+      - SECRET_KEY=${SECRET_KEY}
+      - SESSION_COOKIE_SECURE=${SESSION_COOKIE_SECURE:-False}
+    volumes:
+      - taskflow_data:/app/instance
+    restart: unless-stopped
+volumes:
+  taskflow_data:

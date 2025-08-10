@@ -1,0 +1,18 @@
+context:
+  name: TaskFlowPro
+  includePaths:
+    - "http://localhost:5000.*"
+  technology:
+    include: ["Database", "OS.Linux"]
+  authentication:
+    method: form
+    parameters:
+      loginUrl: "http://localhost:5000/login"
+      loginRequestBody: "email={%username%}&password={%password%}"
+  users:
+    - name: demo
+      credentials:
+        username: "demo@taskflow.local"
+        password: "Demo!2025"
+  sessionManagement:
+    method: cookieBased

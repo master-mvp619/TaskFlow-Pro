@@ -1,0 +1,45 @@
+{% extends 'base.html' %}
+{% block content %}
+<h1>Mis tareas</h1>
+<form method="GET" class="filters">
+  <input name="q" placeholder="Buscar..." value="{{ request.args.get('q','') }}" />
+  <select name="status">
+    <option value="">Estado</option>
+    <option value="open" {{ 'selected' if request.args.get('status')=='open' }}>Abiertas</option>
+    <option value="done" {{ 'selected' if request.args.get('status')=='done' }}>Completas</option>
+  </select>
+  <select name="priority">
+    <option value="">Prioridad</option>
+    <option value="alta" {{ 'selected' if request.args.get('priority')=='alta' }}>Alta</option>
+    <option value="media" {{ 'selected' if request.args.get('priority')=='media' }}>Media</option>
+    <option value="baja" {{ 'selected' if request.args.get('priority')=='baja' }}>Baja</option>
+  </select>
+  <button type="submit">Filtrar</button>
+  <a href="{{ url_for('tasks.tasks') }}" class="btn">Nueva tarea</a>
+</form>
+
+<table class="table">
+  <thead>
+    <tr><th>Título</th><th>Prioridad</th><th>Estado</th><th>Acciones</th></tr>
+  </thead>
+  <tbody>
+    {% for t in tasks %}
+      <tr>
+        <td>{{ t.title }}</td>
+        <td>{{ t.priority|capitalize }}</td>
+        <td>{{ '✔' if t.done else '⏳' }}</td>
+        <td>
+          <form method="POST" action="{{ url_for('tasks.toggle', task_id=t.id) }}" style="display:inline">
+            {{ csrf_token() }}
+            <button>Toggle</button>
+          </form>
+          <form method="POST" action="{{ url_for('tasks.delete', task_id=t.id) }}" style="display:inline" onsubmit="return confirm('¿Eliminar?')">
+            {{ csrf_token() }}
+            <button>Eliminar</button>
+          </form>
+        </td>
+      </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}
